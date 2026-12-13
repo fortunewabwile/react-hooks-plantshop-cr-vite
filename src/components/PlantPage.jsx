@@ -3,12 +3,14 @@ import NewPlantForm from "./NewPlantForm";
 import PlantList from "./PlantList";
 import Search from "./Search";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:6001";
+
 function PlantPage() {
   const [plants, setPlants] = useState([]);
   const [search, setSearch] = useState("");
 // Fetch all plants when the page loads
 useEffect(() => {
-  fetch("http://localhost:6001/plants")
+  fetch(`${API_URL}/plants`)
     .then((r) => r.json())
     .then((data) => setPlants(data));
 }, []);

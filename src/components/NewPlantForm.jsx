@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:6001";
+
 function NewPlantForm({ onAddPlant }) {
   const [name, setName] = useState("");
   const [image, setImage] = useState("");
@@ -8,7 +10,7 @@ function NewPlantForm({ onAddPlant }) {
   function handleSubmit(e) {
   e.preventDefault();
 
-  fetch("http://localhost:6001/plants", {
+ fetch(`${API_URL}/plants`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ name, image, price }),
